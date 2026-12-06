@@ -6,6 +6,7 @@ import animals.petstore.pet.attributes.Breed;
 import animals.petstore.pet.attributes.Gender;
 import animals.petstore.pet.attributes.PetType;
 import animals.petstore.pet.attributes.Skin;
+import animals.petstore.pet.types.Bird;
 import animals.petstore.pet.types.Cat;
 import animals.petstore.pet.types.Dog;
 
@@ -44,8 +45,14 @@ public class PetStore
                 new BigDecimal("50.00"), 2));
         this.addPetInventoryItem(new Cat(AnimalType.DOMESTIC, Skin.UNKNOWN, Gender.FEMALE, Breed.SPHYNX,
                 new BigDecimal("100.00"),2));
-
-
+        this.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.MALE, Breed.CARDINAL,
+                new BigDecimal("70.00"),4));
+        this.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.FEMALE, Breed.CARDINAL,
+                new BigDecimal("70.00"),4));
+        this.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.FEMALE, Breed.BLUE_JAY,
+                new BigDecimal("80.00"),5));
+        this.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.MALE, Breed.HUMMING_BIRD,
+                new BigDecimal("90.00"),6));
     }
 
     /**
@@ -87,10 +94,14 @@ public class PetStore
             Dog foundDog = this.identifySoldDogFromInventory((Dog) soldPet);
             this.removePetFromInventoryByPetId(PetType.DOG, soldPet.getPetStoreId());
             return foundDog;
-        } else {
+        } else if (soldPet instanceof Cat){
             Cat foundCat = this.identifySoldCatFromInventory((Cat) soldPet);
             this.removePetFromInventoryByPetId(PetType.CAT, soldPet.getPetStoreId());
             return foundCat;
+        }else{
+            Bird foundBird = this.identifySoldBirdFromInventory((Bird) soldPet);
+            this.removePetFromInventoryByPetId(PetType.BIRD, soldPet.getPetStoreId());
+            return foundBird;
         }
     }
     /**
@@ -120,12 +131,17 @@ public class PetStore
                                 && (p.getPetStoreId() != petStoreId)))
                         .collect(Collectors.toList());
                 break;
-            default: //remove the dog
+            case DOG: //remove the dog
                 this.petsForSale = this.petsForSale.stream()
                         .filter(p -> ((p instanceof Dog)
                                 && (p.getPetStoreId() != petStoreId)))
                         .collect(Collectors.toList());
-
+                break;
+            default:
+                this.petsForSale = this.petsForSale.stream()
+                        .filter(p -> ((p instanceof Bird)
+                                && (p.getPetStoreId() != petStoreId)))
+                        .collect(Collectors.toList());
                 break;
         }
         this.petsForSale.addAll(otherPets);
@@ -170,6 +186,22 @@ public class PetStore
         }
         else {
             throw new DuplicatePetStoreRecordException ("Duplicate Cat record store id [" + soldCat.getPetStoreId() + "]");
+        }
+    }
+
+    private Bird identifySoldBirdFromInventory(Bird soldBird) throws DuplicatePetStoreRecordException
+    {
+        List<Pet> Birdpets = this.petsForSale.stream()
+                .filter(p -> ((p instanceof Bird)
+                        && (p.getPetStoreId() == soldBird.getPetStoreId())))
+                .collect(Collectors.toList());
+
+        if (Birdpets.size()==1)
+        {
+            return (Bird) Birdpets.get(0);
+        }
+        else {
+            throw new DuplicatePetStoreRecordException ("Duplicate Bird record store id [" + soldBird.getPetStoreId() + "]");
         }
     }
 
