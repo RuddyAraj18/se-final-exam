@@ -49,6 +49,35 @@ public class PetStoreTest
         petStore.printInventory();
     }
 
+    /**
+     * Verifies that selling a pet that is not registered in the pet store fails.
+     * <p>
+     * A pet whose pet store id is 0 is treated as "not part of the store", so
+     * {@link PetStore#soldPetItem(animals.petstore.pet.Pet)} must throw a
+     * {@link PetNotFoundSaleException} with the expected message, and the
+     * inventory (5 pets loaded by {@code init()}) must remain unchanged.
+     * <p>
+     * Also covers the {@code petStoreId == 0} branch of {@code soldPetItem},
+     * which no earlier test reached.
+     *
+     * @see PetStore#soldPetItem(animals.petstore.pet.Pet)
+     *
+     * Author: Ruddy Araujo Ramirez (12/5/2026)
+     */
+
+    @Test
+    @DisplayName("Sale of Pet Not In Store Exception Test")
+    public void petNotInStoreSaleExceptionTest(){
+        Dog notInStore = new Dog(AnimalType.WILD, Skin.HAIR, Gender.FEMALE, Breed.GERMAN_SHEPARD, new BigDecimal(0),
+                0);
+
+        String expectedMess = "The Pet is not part of the pet store!!";
+
+        Exception exception = assertThrows(PetNotFoundSaleException.class, () -> petStore.soldPetItem(notInStore));
+        assertEquals(expectedMess,exception.getMessage(), "PetNotFoundSaleException message did not match.");
+        assertEquals(5, petStore.getPetsForSale().size(), "Inventory should be unchanged after failed sale");
+    }
+
     @Test
     @DisplayName("Sale of Poodle Remove Item Test")
     public void poodleSoldTest() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
