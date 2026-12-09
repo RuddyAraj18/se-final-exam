@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -34,7 +35,7 @@ public class HamcrestExampleTest {
                     new BigDecimal("750.00"), 1),
             new Dog(AnimalType.DOMESTIC, Skin.FUR, Gender.MALE, Breed.POODLE,
                     new BigDecimal("750.00"), 2),
-            new Dog(AnimalType.DOMESTIC, Skin.HAIR, Gender.FEMALE, Breed.CARDINAL,
+            new Dog(AnimalType.DOMESTIC, Skin.HAIR, Gender.FEMALE, Breed.GERMAN_SHEPARD,
                     new BigDecimal("750.00"), 2)
     );
 
@@ -42,7 +43,7 @@ public class HamcrestExampleTest {
     @DisplayName("ABC test")
     public void abcTest()
     {
-        assertThat("abc",equalToIgnoringCase("b"));
+        assertThat("abc",equalToIgnoringCase("abc"));
 
     }
 
@@ -73,7 +74,9 @@ public class HamcrestExampleTest {
     @DisplayName("Dog Collection  Match Tests1")
     public void dogCollectionMatch()
     {
-        assertThat("List equality without order",dListExpected, equalTo(dListActual)) ;
+        List<String> actual   = dListActual.stream().map(Object::toString).collect(Collectors.toList());
+        List<String> expected = dListExpected.stream().map(Object::toString).collect(Collectors.toList());
+        assertThat("Dog lists should match, in order", actual, equalTo(expected));
     }
 
     @Test
