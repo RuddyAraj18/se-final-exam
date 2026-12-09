@@ -73,8 +73,8 @@ public class Bird extends Pet implements PetImpl{
      *
      * @return a message that says if the bird is hypoallergenic
      */
-    public String dogHypoallergenic(){
-        return super.petHypoallergenic(this.skinType).replaceAll("pet", "big");
+    public String birdHypoallergenic(){
+        return super.petHypoallergenic(this.skinType).replace("pet", "bird");
     }
 
     /**
@@ -157,7 +157,7 @@ public class Bird extends Pet implements PetImpl{
     public String toString(){
         return super.toString() + "The bird is " + super.animalType + "!\n" +
                 "The birds breed is " + this.getBreed() + "!\n" +
-                this.dogHypoallergenic() + "!\n" +
+                this.birdHypoallergenic() + "!\n" +
                 this.speak() + "!\n" +
                 this.numberOfLegs();
     }
